@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daisy · 种花小游戏</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#fffdf5;color:#333;text-align:center;line-height:1.7}
+header{padding:48px 24px;background:#fff8d6}
+h1{margin:0;font-size:36px}
+main{max-width:640px;margin:0 auto;padding:24px}
+#garden{min-height:220px;border:2px dashed #d97706;border-radius:16px;background:#f0fdf4;padding:16px;font-size:36px;line-height:1.4;cursor:pointer}
+button{font-size:18px;padding:12px 28px;border:none;border-radius:999px;background:#d97706;color:#fff;cursor:pointer;margin:8px}
+button.secondary{background:#fff;border:1px solid #d97706;color:#d97706}
+a{color:#d97706}
+</style>
+</head>
+<body>
+<header><h1>🌼 种花小游戏</h1><p>点一下，种一朵小雏菊，攒一座小花园</p></header>
+<main>
+<p>已经种了 <b id="count">0</b> 朵 · <span id="level">空空的花圃</span></p>
+<div id="garden" onclick="plant()" title="点这里也可以种花">点下面的按钮开始种花吧</div>
+<p>
+<button onclick="plant()">种一朵 🌼</button>
+<button class="secondary" onclick="resetGarden()">重新开始</button>
+</p>
+<p><a href="./index.html">← 回到 Daisy 介绍页</a> · <a href="./relax.html">去放松一下</a></p>
+</main>
+<script>
+let flowers = JSON.parse(localStorage.getItem('daisy-garden') || '[]');
+function levelText(n){ if(n>=20) return '雏菊花海！'; if(n>=10) return '小花园'; if(n>=5) return '小花圃'; if(n>=1) return '刚发芽'; return '空空的花圃'; }
+function render(){
+  document.getElementById('count').textContent = flowers.length;
+  document.getElementById('level').textContent = levelText(flowers.length);
+  document.getElementById('garden').textContent = flowers.length ? flowers.join(' ') : '点下面的按钮开始种花吧';
+  localStorage.setItem('daisy-garden', JSON.stringify(flowers));
+}
+function plant(){ flowers.push('🌼'); render(); }
+function resetGarden(){ flowers=[]; render(); }
+render();
+</script>
+</body>
+</html>
